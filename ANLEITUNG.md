@@ -28,10 +28,12 @@
      Ende gehängt
    - Über den Button „nächstes neues Bild ↓" oben direkt zu den neuen Bildern
      springen, dort VORHER/NACHHER anklicken und Text eintippen
-   - Reihenfolge anpassen: bei wenigen Positionen per Ziehen am „⠿"-Griff
-     oder den Pfeil-Buttons; bei größeren Sprüngen (z. B. bei 60 Bildern) im
-     kleinen Zahlenfeld einfach die Zielposition eintippen — das Bild springt
-     sofort dorthin
+   - Reihenfolge anpassen: Bild anklicken (Rahmen leuchtet auf), dann mit den
+     Pfeiltasten verschieben — links/rechts um eine Position, hoch/runter um
+     eine ganze Reihe (funktioniert dadurch auch diagonal). Per Ziehen mit der
+     Maus geht das genauso, auch quer über mehrere Reihen. Bei großen Sprüngen
+     (z. B. bei 60 Bildern) einfach die Zielposition ins kleine Zahlenfeld
+     eintippen
    - Unten auf „galerie.yaml erzeugen" und dann „galerie.yaml herunterladen"
      klicken
    - Heruntergeladene Datei über die bestehende `galerie.yaml` im
