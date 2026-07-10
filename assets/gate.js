@@ -22,10 +22,8 @@
   overlay.className = "gate-overlay";
   overlay.innerHTML =
     '<form class="gate-box">' +
-    "<h2>Private Seite</h2>" +
-    "<p>Diese Seite ist nur für Freunde &amp; Familie. Bitte Passwort eingeben:</p>" +
     '<input type="password" autocomplete="off" autofocus aria-label="Passwort">' +
-    "<button type=\"submit\">Ansehen</button>" +
+    "<button type=\"submit\">Login</button>" +
     '<div class="gate-fehler"></div>' +
     "</form>";
   document.body.appendChild(overlay);
