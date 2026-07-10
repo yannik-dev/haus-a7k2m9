@@ -1,34 +1,229 @@
 # =====================================================================
 # Das ist DIE Steuerdatei für die Vorher-Nachher-Show.
 #
-#   - bild:  Dateiname im Ordner bilder/ (nicht umbenennen nötig)
-#   - typ:   vorher  oder  nachher   (bestimmt das Badge)
-#   - text:  dein Text unter dem Bild (darf auch leer sein: "")
+#   - bild:  Dateiname im Ordner bilder/
+#   - typ:   vorher  oder  nachher
+#   - text:  dein Text unter dem Bild
 #
-# Reihenfolge der Show = Reihenfolge hier in der Datei.
-# Einträge einfach mit Copy-Paste verschieben.
+# Erzeugt mit tools/sortieren.html
 # =====================================================================
 
-- bild: flur_IMG_1001.jpg
+- bild: 01.jpg
   typ: vorher
-  text: "Der Flur beim Einzug – so haben wir das Haus übernommen."
+  text: ""
 
-- bild: flur_IMG_1002.jpg
+- bild: 02.jpg
   typ: vorher
-  text: "Noch mal der Flur, Blick Richtung Treppe."
+  text: ""
 
-- bild: flur_IMG_2001.jpg
-  typ: nachher
-  text: "Gleiche Perspektive, 2 Jahre später."
-
-- bild: kueche_IMG_1003.jpg
+- bild: 03.jpg
   typ: vorher
-  text: "Die Küche im Originalzustand."
+  text: ""
 
-- bild: kueche_IMG_2002.jpg
-  typ: nachher
-  text: "Die neue Küche."
+- bild: 04.jpg
+  typ: vorher
+  text: ""
 
-- bild: kueche_IMG_2003.jpg
+- bild: 05.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_5421.jpg
+  typ: vorher
+  text: "alte Terrasse"
+
+- bild: IMG_1107.jpg
+  typ: vorher
+  text: "Anbau"
+
+- bild: IMG_0807.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1705.jpg
   typ: nachher
   text: ""
+
+- bild: 2d17ce6c-902f-466a-a084-0ae920d989e7-1671248523.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1809.jpg
+  typ: nachher
+  text: ""
+
+- bild: 31ad0d83-9e57-4f31-beac-751b50505aee-1671248530.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1630.jpg
+  typ: nachher
+  text: ""
+
+- bild: 20d43eaf-5d64-4ef5-8a23-8b06e91fc95b-1671248669.jpg
+  typ: vorher
+  text: ""
+
+- bild: 7052DC69-5EB7-48FF-9792-A315602EC870.jpg
+  typ: nachher
+  text: ""
+
+- bild: df13580e-32cd-4c9b-987d-d19a3c613e66-1671248649.jpg
+  typ: vorher
+  text: "Bad EG"
+
+- bild: 5FBE3413-5296-4131-8EA1-A880B7CB9F35.jpg
+  typ: nachher
+  text: "Bad EG"
+
+- bild: bcb22234-398b-4f1f-9868-deae9cb11c3d-1671248663.jpg
+  typ: vorher
+  text: "Bad EG"
+
+- bild: IMG_1621.jpg
+  typ: nachher
+  text: "Bad EG"
+
+- bild: 96dc85da-24ba-4bba-b4f8-1ed909fe2b0a-1671248717.jpg
+  typ: vorher
+  text: "Bad OG"
+
+- bild: IMG_1609.jpg
+  typ: nachher
+  text: "Bad OG"
+
+- bild: fc456087-cddf-4568-8f7e-1e856c83a198-1671248726.jpg
+  typ: vorher
+  text: "Bad OG"
+
+- bild: IMG_1610.jpg
+  typ: nachher
+  text: "Bad OG"
+
+- bild: 99a54528-318f-4fcb-bb69-22a35a746ebc-1671248711.jpg
+  typ: vorher
+  text: "Ankleidezimmer"
+
+- bild: IMG_1615.jpg
+  typ: nachher
+  text: "Ankleidezimmer"
+
+- bild: c2eff381-84c9-40a3-bb7c-a774d5a2054c-1671248732.jpg
+  typ: vorher
+  text: "Ankleidezimmer"
+
+- bild: IMG_1613.jpg
+  typ: nachher
+  text: "Ankleidezimmer"
+
+- bild: 9b11cd01-7cbc-4441-8c8d-bb460c52dd0e-1671248681.jpg
+  typ: vorher
+  text: "altes Schlafzimmer"
+
+- bild: IMG_0947.jpg
+  typ: nachher
+  text: "Kinderzimmer"
+
+- bild: IMG_1612.jpg
+  typ: nachher
+  text: "Schlafzimmer"
+
+- bild: f2006412-a058-4f58-add3-2902c7a02ea7-1671248676.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1619.jpg
+  typ: nachher
+  text: ""
+
+- bild: 99f1c578-2d3d-4f22-92a4-f740bfdc66bc-1671248535.jpg
+  typ: vorher
+  text: "altes Wohnzimmer"
+
+- bild: IMG_2820.jpg
+  typ: nachher
+  text: "Büro"
+
+- bild: 3b04d223-be1d-4a3c-8fd3-524815c9532e-1671248565.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1517.jpg
+  typ: nachher
+  text: ""
+
+- bild: f5d7369a-9bd1-4795-99ff-c03e5a9344e0-1671248600.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1624.jpg
+  typ: nachher
+  text: ""
+
+- bild: 997fdf50-adcd-4d8f-b22a-2c03b41d5eec-1671248595.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1532.jpg
+  typ: nachher
+  text: ""
+
+- bild: 2d8a4d6b-4d92-46b2-81ef-4af9db4c3e52-1671248592.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_1627.jpg
+  typ: nachher
+  text: ""
+
+- bild: b32f8a5b-a4cf-48bb-9717-e7c6d343f44f-1671248549.jpg
+  typ: vorher
+  text: "altes Wohnzimmer"
+
+- bild: IMG_1626.jpg
+  typ: nachher
+  text: ""
+
+- bild: IMG_1155.jpg
+  typ: nachher
+  text: ""
+
+- bild: IMG_0962.jpg
+  typ: nachher
+  text: ""
+
+- bild: IMG_1208.jpg
+  typ: nachher
+  text: ""
+
+- bild: IMG_1243.jpg
+  typ: nachher
+  text: ""
+
+- bild: IMG_1378.jpg
+  typ: nachher
+  text: ""
+
+- bild: e0d5be63-f5ea-4cb5-8a38-eb6739126ad5-1671248771.jpg
+  typ: vorher
+  text: "Kellerraum 1"
+
+- bild: IMG_1387.jpg
+  typ: nachher
+  text: "Kellerraum 1"
+
+- bild: ce8c6f99-1b1d-4b9e-aa7a-5e2278f6dd4d-1671248783.jpg
+  typ: vorher
+  text: "Kellerraum 2"
+
+- bild: IMG_2804.jpg
+  typ: nachher
+  text: "Kellerraum 2"
+
+- bild: d0e4b3f3-4583-4282-a7eb-6de08b6eb932-1671248802.jpg
+  typ: vorher
+  text: "HZ Raum"
+
+- bild: IMG_1738.jpg
+  typ: nachher
+  text: "HZ Raum"
