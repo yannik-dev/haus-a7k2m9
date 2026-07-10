@@ -1,0 +1,79 @@
+# Anleitung: Vorher-Nachher-Seite pflegen
+
+## Wie alles zusammenhängt
+
+- **`galerie.yaml`** ist die einzige Datei, die du regelmäßig anfasst.
+  Sie bestimmt Reihenfolge, Vorher/Nachher-Badge und den Text zu jedem Bild.
+- **`bilder/`** enthält die web-optimierten Fotos (klein gerechnet).
+- **`originale/`** ist dein lokaler Ablageordner für die Original-Fotos.
+  Er wird **nicht** hochgeladen (steht in `.gitignore`).
+
+## Neue Bilder hinzufügen
+
+1. Fotos in `originale/` werfen — Unterordner (z. B. `originale/kueche/`) sind
+   erlaubt und landen als Namenspräfix im Dateinamen. **Nichts umbenennen nötig.**
+2. Im Terminal ausführen:
+   ```
+   ./tools/optimieren.sh
+   ```
+   Das verkleinert alle neuen Fotos nach `bilder/` und hängt sie — nach
+   Aufnahmedatum sortiert — als fertige Einträge unten an `galerie.yaml` an.
+3. In `galerie.yaml`:
+   - Einträge per Copy-Paste an die richtige Stelle schieben (Reihenfolge in
+     der Datei = Reihenfolge der Show)
+   - `typ:` auf `vorher` oder `nachher` setzen
+   - `text:` schreiben (darf auch leer bleiben: `""`)
+4. Committen und pushen — die Seite aktualisiert sich automatisch:
+   ```
+   git add -A && git commit -m "Neue Bilder" && git push
+   ```
+
+Ein Eintrag sieht so aus:
+
+```yaml
+- bild: kueche_IMG_1003.jpg
+  typ: vorher
+  text: "Die Küche im Originalzustand."
+```
+
+Es dürfen beliebig viele Vorher- oder Nachher-Bilder hintereinander stehen.
+
+## Nur Texte oder Reihenfolge ändern (auch vom Handy)
+
+Auf gitlab.com im Projekt `galerie.yaml` öffnen → **Edit** → ändern →
+**Commit**. Nach ca. 1 Minute ist die Seite aktualisiert. Genauso kannst du
+über die GitLab-Weboberfläche auch Bilder in `bilder/` hochladen (dann aber
+vorher selbst verkleinern, sonst wird die Seite langsam).
+
+## Startseite anpassen
+
+Text und Überschrift stehen direkt in `index.html`. Das große Hausfoto ist
+`bilder/hero.jpg` — einfach durch dein Foto ersetzen (gleicher Dateiname).
+
+## Passwort ändern
+
+In `assets/gate.js` steht ein SHA-256-Hash des Passworts. Neuen Hash erzeugen
+(Terminal, Passwort wird klein geschrieben verglichen):
+
+```
+printf 'meinneuespasswort' | shasum -a 256
+```
+
+Den ausgegebenen Hash in `gate.js` bei `PASSWORT_HASH` eintragen.
+Aktuelles Platzhalter-Passwort: **sanierung**
+
+## Lokal ansehen (vor dem Hochladen)
+
+```
+python3 -m http.server 8734
+```
+
+Dann im Browser: http://localhost:8734
+
+## Wichtig zu wissen
+
+- Das Passwort-Gate hält Zufallsbesucher und Google fern, ist aber **kein
+  echter Schutz** — wer eine direkte Bild-URL kennt, kann das Bild laden.
+- Suchmaschinen sind per `noindex` + `robots.txt` ausgesperrt.
+- Die Testbilder (einfarbige Flächen) in `bilder/` und die Beispieleinträge in
+  `galerie.yaml` kannst du löschen, sobald echte Fotos da sind.

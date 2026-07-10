@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp __TRACKED_VAR__/galerie_backup.yaml galerie.yaml)",
+      "Bash(rm -f /tmp_backup_galerie.yaml __TRACKED_VAR__/galerie_backup.yaml)"
+    ]
+  }
+}
