@@ -1,4 +1,7 @@
 # Original-Fotos bleiben lokal (zu groß fürs Repo)
 originale/
 
+# Exposé enthält Maklerkontakt, Scout-ID etc. – bleibt lokal
+*.pdf
+
 .DS_Store
