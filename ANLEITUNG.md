@@ -18,15 +18,26 @@
    ```
    Das verkleinert alle neuen Fotos nach `bilder/` und hängt sie — nach
    Aufnahmedatum sortiert — als fertige Einträge unten an `galerie.yaml` an.
-3. In `galerie.yaml`:
-   - Einträge per Copy-Paste an die richtige Stelle schieben (Reihenfolge in
-     der Datei = Reihenfolge der Show)
-   - `typ:` auf `vorher` oder `nachher` setzen
-   - `text:` schreiben (darf auch leer bleiben: `""`)
+3. Sortieren, Vorher/Nachher setzen und Texte schreiben — **ohne** von Hand in
+   der YAML herumzueditieren:
+   - `tools/sortieren.html` doppelklicken (öffnet lokal im Browser)
+   - Unter „1. Bilder auswählen" den Ordner `bilder/` auswählen
+   - Unter „2." den Inhalt der aktuellen `galerie.yaml` einfügen und auf
+     „Übernehmen" klicken — das holt Reihenfolge, Vorher/Nachher und Texte
+     für bereits bekannte Bilder zurück, neue Bilder hängen sich hinten an
+   - Bilder per Ziehen am „⠿"-Griff (oder den Pfeil-Buttons) in die richtige
+     Reihenfolge bringen, VORHER/NACHHER anklicken, Text pro Bild eintippen
+   - Unten auf „galerie.yaml erzeugen" und dann „galerie.yaml herunterladen"
+     klicken
+   - Heruntergeladene Datei über die bestehende `galerie.yaml` im
+     Projektordner kopieren (ersetzen)
 4. Committen und pushen — die Seite aktualisiert sich automatisch:
    ```
    git add -A && git commit -m "Neue Bilder" && git push
    ```
+
+Das Sortier-Tool lädt nichts hoch, alles läuft nur in deinem Browser lokal auf
+deinem Rechner.
 
 Ein Eintrag sieht so aus:
 
