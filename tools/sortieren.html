@@ -36,7 +36,11 @@
   }
   .schritt h2 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--akzent); }
   .schritt small { color: var(--text-gedaempft); display: block; margin-top: 0.4rem; font-size: 0.82rem; }
-  input[type="file"] { color: var(--text); }
+  .schritt-reihe { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .schritt-reihe > div { flex: 1 1 240px; }
+  input[type="file"] { color: var(--text); font-size: 0.85rem; }
+  details.manuell { margin-top: 0.7rem; }
+  details.manuell summary { color: var(--text-gedaempft); font-size: 0.82rem; cursor: pointer; }
   textarea#yaml-import {
     width: 100%;
     min-height: 80px;
@@ -47,6 +51,7 @@
     padding: 0.6rem;
     font-family: ui-monospace, monospace;
     font-size: 0.82rem;
+    margin-top: 0.5rem;
   }
   button {
     background: var(--akzent);
@@ -57,6 +62,7 @@
     border-radius: 8px;
     cursor: pointer;
     font-size: 0.9rem;
+    white-space: nowrap;
   }
   button.sekundaer {
     background: var(--flaeche2);
@@ -65,76 +71,118 @@
   }
   button:disabled { opacity: 0.4; cursor: default; }
 
-  #liste { list-style: none; margin-top: 1rem; }
+  #toolbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--hintergrund);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 0.7rem 0;
+    margin-bottom: 0.8rem;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+  .zaehlung { color: var(--text-gedaempft); font-size: 0.85rem; }
+  .neu-zaehlung { color: var(--akzent); font-size: 0.85rem; font-weight: 600; }
+
+  #liste { list-style: none; }
   .karte {
     display: flex;
-    gap: 0.9rem;
+    gap: 0.8rem;
     background: var(--flaeche);
     border-radius: 10px;
-    padding: 0.7rem;
-    margin-bottom: 0.6rem;
+    padding: 0.6rem;
+    margin-bottom: 0.5rem;
     align-items: flex-start;
     border: 1px solid transparent;
+    transition: outline 0.2s ease;
   }
+  .karte.neu { border-color: var(--akzent); }
   .karte.drag-over { border-color: var(--akzent); }
   .karte.dragging { opacity: 0.4; }
+  .karte.hervorgehoben { outline: 3px solid var(--akzent); }
   .griff {
     cursor: grab;
     color: var(--text-gedaempft);
-    font-size: 1.3rem;
-    padding: 0.3rem 0.2rem;
+    font-size: 1.2rem;
+    padding: 0.3rem 0.1rem;
     user-select: none;
     flex: 0 0 auto;
   }
   .karte img {
-    width: 96px;
-    height: 96px;
+    width: 64px;
+    height: 64px;
     object-fit: cover;
     border-radius: 6px;
     flex: 0 0 auto;
     background: #000;
   }
   .karte-inhalt { flex: 1 1 auto; min-width: 0; }
-  .dateiname { font-size: 0.78rem; color: var(--text-gedaempft); word-break: break-all; margin-bottom: 0.4rem; }
-  .toggle-gruppe { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+  .dateiname-zeile { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }
+  .dateiname { font-size: 0.76rem; color: var(--text-gedaempft); word-break: break-all; }
+  .neu-marker {
+    background: var(--akzent);
+    color: #1a1508;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.12rem 0.4rem;
+    border-radius: 999px;
+    flex: 0 0 auto;
+  }
+  .reihe { display: flex; gap: 0.4rem; margin-bottom: 0.4rem; align-items: center; }
+  .toggle-gruppe { display: flex; gap: 0.4rem; flex: 1 1 auto; }
   .toggle-gruppe button {
     flex: 1;
-    padding: 0.4rem 0.5rem;
-    font-size: 0.82rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.78rem;
     background: var(--flaeche2);
     color: var(--text-gedaempft);
     border: 1px solid rgba(255,255,255,0.12);
   }
   .toggle-gruppe button.aktiv.vorher { background: var(--vorher); color: #fff; border-color: transparent; }
   .toggle-gruppe button.aktiv.nachher { background: var(--nachher); color: #fff; border-color: transparent; }
+  .position-feld {
+    width: 3.4rem;
+    flex: 0 0 auto;
+    padding: 0.35rem 0.3rem;
+    background: var(--flaeche2);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
   .karte textarea.text-feld {
     width: 100%;
     background: var(--flaeche2);
     color: var(--text);
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 6px;
-    padding: 0.5rem;
-    font-size: 0.88rem;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.85rem;
     font-family: inherit;
     resize: vertical;
-    min-height: 2.6em;
+    min-height: 2.1em;
   }
   .pfeile { display: flex; flex-direction: column; gap: 0.2rem; flex: 0 0 auto; }
   .pfeile button {
     background: var(--flaeche2);
     color: var(--text-gedaempft);
     border: 1px solid rgba(255,255,255,0.12);
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     padding: 0;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
-  .loeschen { color: #e07b6a; background: none; border: none; font-size: 0.78rem; cursor: pointer; margin-top: 0.3rem; padding: 0; }
+  .loeschen { color: #e07b6a; background: none; border: none; font-size: 0.74rem; cursor: pointer; margin-top: 0.3rem; padding: 0; }
 
   @media (max-width: 520px) {
     .karte { flex-wrap: wrap; }
     .griff { order: 1; }
-    .karte img { order: 2; width: 72px; height: 72px; }
+    .karte img { order: 2; width: 56px; height: 56px; }
     .pfeile { order: 3; flex-direction: row; margin-left: auto; }
     .karte-inhalt { order: 4; flex-basis: 100%; min-width: 100%; }
   }
@@ -152,8 +200,7 @@
     font-size: 0.82rem;
     margin: 0.6rem 0;
   }
-  .zaehlung { color: var(--text-gedaempft); font-size: 0.85rem; margin-top: 0.6rem; }
-  .aktionsleiste { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; }
+  .aktionsleiste { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; align-items: center; }
 </style>
 </head>
 <body>
@@ -165,32 +212,40 @@
 </p>
 
 <div class="schritt">
-  <h2>1. Bilder auswählen</h2>
-  <p style="color:var(--text-gedaempft); font-size:0.85rem; margin-bottom:0.6rem;">
-    Wähle den Ordner <code>bilder/</code> aus (die schon mit <code>optimieren.sh</code> verkleinerten Bilder,
-    nicht die Originale).
-  </p>
-  <input type="file" id="datei-eingabe" webkitdirectory multiple accept="image/*">
-</div>
-
-<div class="schritt">
-  <h2>2. Optional: bestehende galerie.yaml einfügen</h2>
-  <p style="color:var(--text-gedaempft); font-size:0.85rem; margin-bottom:0.6rem;">
-    Falls du schon eine <code>galerie.yaml</code> hast, Inhalt hier reinkopieren – Reihenfolge,
-    Vorher/Nachher und Texte werden dann für gleichnamige Bilder automatisch übernommen.
-  </p>
-  <textarea id="yaml-import" placeholder="- bild: beispiel.jpg&#10;  typ: vorher&#10;  text: &quot;...&quot;"></textarea>
-  <div class="aktionsleiste">
-    <button id="btn-uebernehmen" class="sekundaer">Übernehmen</button>
+  <div class="schritt-reihe">
+    <div>
+      <h2>1. Bilder auswählen</h2>
+      <p style="color:var(--text-gedaempft); font-size:0.85rem; margin-bottom:0.6rem;">
+        Ordner <code>bilder/</code> auswählen (die schon mit <code>optimieren.sh</code> verkleinerten Bilder).
+      </p>
+      <input type="file" id="datei-eingabe" webkitdirectory multiple accept="image/*">
+    </div>
+    <div>
+      <h2>2. Bestehende galerie.yaml auswählen</h2>
+      <p style="color:var(--text-gedaempft); font-size:0.85rem; margin-bottom:0.6rem;">
+        Reihenfolge, Vorher/Nachher und Texte werden automatisch übernommen. Neue,
+        noch unbekannte Bilder werden unten <strong>NEU</strong>-markiert angehängt.
+      </p>
+      <input type="file" id="yaml-datei-eingabe" accept=".yaml,.yml,text/yaml">
+      <details class="manuell">
+        <summary>Geht die Dateiauswahl nicht? Text manuell einfügen</summary>
+        <textarea id="yaml-import" placeholder="- bild: beispiel.jpg&#10;  typ: vorher&#10;  text: &quot;...&quot;"></textarea>
+        <div class="aktionsleiste">
+          <button id="btn-uebernehmen" class="sekundaer">Übernehmen</button>
+        </div>
+      </details>
+    </div>
   </div>
 </div>
 
-<ul id="liste"></ul>
-
-<div class="aktionsleiste" id="haupt-aktionen" style="display:none;">
-  <button id="btn-erzeugen">galerie.yaml erzeugen</button>
+<div id="toolbar">
   <span class="zaehlung" id="zaehlung"></span>
+  <span class="neu-zaehlung" id="neu-zaehlung"></span>
+  <button id="btn-naechstes-neu" class="sekundaer" style="display:none;">nächstes neues Bild ↓</button>
+  <button id="btn-erzeugen">galerie.yaml erzeugen</button>
 </div>
+
+<ul id="liste"></ul>
 
 <div class="schritt" id="ausgabe-bereich">
   <h2>3. Ergebnis</h2>
@@ -207,9 +262,12 @@
   "use strict";
 
   const eingabe = document.getElementById("datei-eingabe");
+  const yamlDateiEingabe = document.getElementById("yaml-datei-eingabe");
   const liste = document.getElementById("liste");
-  const hauptAktionen = document.getElementById("haupt-aktionen");
+  const toolbar = document.getElementById("toolbar");
   const zaehlung = document.getElementById("zaehlung");
+  const neuZaehlung = document.getElementById("neu-zaehlung");
+  const btnNaechstesNeu = document.getElementById("btn-naechstes-neu");
   const btnErzeugen = document.getElementById("btn-erzeugen");
   const btnUebernehmen = document.getElementById("btn-uebernehmen");
   const yamlImport = document.getElementById("yaml-import");
@@ -218,7 +276,8 @@
   const btnDownload = document.getElementById("btn-download");
   const btnKopieren = document.getElementById("btn-kopieren");
 
-  let bilder = []; // { name, url, typ, text }
+  let bilder = []; // { name, url, typ, text, neu }
+  let letzteVorlage = null; // zuletzt eingelesene galerie.yaml als Liste geparst
   let dragIndex = null;
 
   function parseYaml(text) {
@@ -248,11 +307,37 @@
     return eintraege;
   }
 
+  // Wendet die zuletzt eingelesene galerie.yaml auf die aktuell geladenen Bilder an:
+  // bekannte Bilder übernehmen Reihenfolge/Typ/Text, unbekannte werden NEU markiert und angehängt.
+  function mischen() {
+    if (!letzteVorlage || !letzteVorlage.length) {
+      bilder.forEach(b => { b.neu = false; });
+      anzeigen();
+      return;
+    }
+    const nachName = new Map(bilder.map(b => [b.name, b]));
+    const neueReihenfolge = [];
+    letzteVorlage.forEach(e => {
+      const treffer = nachName.get(e.bild);
+      if (treffer) {
+        treffer.typ = e.typ;
+        treffer.text = e.text;
+        treffer.neu = false;
+        neueReihenfolge.push(treffer);
+        nachName.delete(e.bild);
+      }
+    });
+    const restliche = Array.from(nachName.values()).sort((a, b) => a.name.localeCompare(b.name, "de"));
+    restliche.forEach(b => { b.neu = true; neueReihenfolge.push(b); });
+    bilder = neueReihenfolge;
+    anzeigen();
+  }
+
   function anzeigen() {
     liste.innerHTML = "";
     bilder.forEach((b, i) => {
       const li = document.createElement("li");
-      li.className = "karte";
+      li.className = "karte" + (b.neu ? " neu" : "");
       li.draggable = true;
       li.dataset.index = i;
 
@@ -260,10 +345,16 @@
         '<div class="griff" title="Zum Sortieren ziehen">⠿</div>' +
         '<img src="' + b.url + '" alt="">' +
         '<div class="karte-inhalt">' +
-          '<div class="dateiname">' + b.name + '</div>' +
-          '<div class="toggle-gruppe">' +
-            '<button data-typ="vorher" class="' + (b.typ === "vorher" ? "aktiv vorher" : "") + '">VORHER</button>' +
-            '<button data-typ="nachher" class="' + (b.typ === "nachher" ? "aktiv nachher" : "") + '">NACHHER</button>' +
+          '<div class="dateiname-zeile">' +
+            '<div class="dateiname">' + b.name + '</div>' +
+            (b.neu ? '<span class="neu-marker">NEU</span>' : '') +
+          '</div>' +
+          '<div class="reihe">' +
+            '<div class="toggle-gruppe">' +
+              '<button data-typ="vorher" class="' + (b.typ === "vorher" ? "aktiv vorher" : "") + '">VORHER</button>' +
+              '<button data-typ="nachher" class="' + (b.typ === "nachher" ? "aktiv nachher" : "") + '">NACHHER</button>' +
+            '</div>' +
+            '<input type="number" class="position-feld" title="Position – Zahl eingeben zum Springen" min="1" max="' + bilder.length + '" value="' + (i + 1) + '">' +
           '</div>' +
           '<textarea class="text-feld" placeholder="Text zu diesem Bild (optional)">' + (b.text || "") + '</textarea>' +
           '<button class="loeschen">aus Liste entfernen</button>' +
@@ -292,6 +383,15 @@
       li.querySelector(".runter").addEventListener("click", () => {
         if (i < bilder.length - 1) { [bilder[i + 1], bilder[i]] = [bilder[i], bilder[i + 1]]; anzeigen(); }
       });
+      li.querySelector(".position-feld").addEventListener("change", (e) => {
+        let ziel = parseInt(e.target.value, 10);
+        if (isNaN(ziel)) { anzeigen(); return; }
+        ziel = Math.max(1, Math.min(ziel, bilder.length)) - 1;
+        if (ziel === i) return;
+        const [verschoben] = bilder.splice(i, 1);
+        bilder.splice(ziel, 0, verschoben);
+        anzeigen();
+      });
 
       li.addEventListener("dragstart", () => { dragIndex = i; li.classList.add("dragging"); });
       li.addEventListener("dragend", () => { li.classList.remove("dragging"); });
@@ -310,36 +410,49 @@
       liste.appendChild(li);
     });
 
-    hauptAktionen.style.display = bilder.length ? "flex" : "none";
+    const anzahlNeu = bilder.filter(b => b.neu).length;
+    toolbar.style.display = bilder.length ? "flex" : "none";
     zaehlung.textContent = bilder.length ? bilder.length + " Bild(er)" : "";
+    neuZaehlung.textContent = anzahlNeu ? anzahlNeu + " davon neu" : "";
+    btnNaechstesNeu.style.display = anzahlNeu ? "inline-block" : "none";
   }
 
   eingabe.addEventListener("change", () => {
     const dateien = Array.from(eingabe.files).filter(f => /\.(jpe?g|png|webp|heic)$/i.test(f.name));
     bilder = dateien
       .sort((a, b) => a.name.localeCompare(b.name, "de"))
-      .map(f => ({ name: f.name, url: URL.createObjectURL(f), typ: "vorher", text: "" }));
-    anzeigen();
+      .map(f => ({ name: f.name, url: URL.createObjectURL(f), typ: "vorher", text: "", neu: false }));
+    mischen();
+  });
+
+  function yamlDateiVerarbeiten(text) {
+    const vorlage = parseYaml(text);
+    if (!vorlage.length) return;
+    letzteVorlage = vorlage;
+    mischen();
+  }
+
+  yamlDateiEingabe.addEventListener("change", () => {
+    const datei = yamlDateiEingabe.files[0];
+    if (!datei) return;
+    const reader = new FileReader();
+    reader.onload = () => yamlDateiVerarbeiten(String(reader.result));
+    reader.readAsText(datei);
   });
 
   btnUebernehmen.addEventListener("click", () => {
-    const vorlage = parseYaml(yamlImport.value);
-    if (!vorlage.length) return;
-    const nachName = new Map(bilder.map(b => [b.name, b]));
-    const neueReihenfolge = [];
-    vorlage.forEach(e => {
-      const treffer = nachName.get(e.bild);
-      if (treffer) {
-        treffer.typ = e.typ;
-        treffer.text = e.text;
-        neueReihenfolge.push(treffer);
-        nachName.delete(e.bild);
-      }
-    });
-    // Bilder, die nicht in der YAML vorkamen, hinten anhängen
-    nachName.forEach(b => neueReihenfolge.push(b));
-    bilder = neueReihenfolge;
-    anzeigen();
+    yamlDateiVerarbeiten(yamlImport.value);
+  });
+
+  btnNaechstesNeu.addEventListener("click", () => {
+    const karten = Array.from(document.querySelectorAll(".karte.neu"));
+    if (!karten.length) return;
+    const grenze = window.scrollY + 4;
+    let ziel = karten.find(k => k.getBoundingClientRect().top + window.scrollY > grenze);
+    if (!ziel) ziel = karten[0];
+    ziel.scrollIntoView({ behavior: "smooth", block: "center" });
+    ziel.classList.add("hervorgehoben");
+    setTimeout(() => ziel.classList.remove("hervorgehoben"), 1200);
   });
 
   function yamlEscapen(text) {

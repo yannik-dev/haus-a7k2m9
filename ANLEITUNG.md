@@ -21,12 +21,17 @@
 3. Sortieren, Vorher/Nachher setzen und Texte schreiben — **ohne** von Hand in
    der YAML herumzueditieren:
    - `tools/sortieren.html` doppelklicken (öffnet lokal im Browser)
-   - Unter „1. Bilder auswählen" den Ordner `bilder/` auswählen
-   - Unter „2." den Inhalt der aktuellen `galerie.yaml` einfügen und auf
-     „Übernehmen" klicken — das holt Reihenfolge, Vorher/Nachher und Texte
-     für bereits bekannte Bilder zurück, neue Bilder hängen sich hinten an
-   - Bilder per Ziehen am „⠿"-Griff (oder den Pfeil-Buttons) in die richtige
-     Reihenfolge bringen, VORHER/NACHHER anklicken, Text pro Bild eintippen
+   - Unter „1." den Ordner `bilder/` auswählen
+   - Unter „2." die Datei `galerie.yaml` auswählen (kein Copy-Paste nötig) —
+     bekannte Bilder übernehmen automatisch Reihenfolge, Vorher/Nachher und
+     Text; neu dazugekommene Bilder werden gelb mit **NEU** markiert und ans
+     Ende gehängt
+   - Über den Button „nächstes neues Bild ↓" oben direkt zu den neuen Bildern
+     springen, dort VORHER/NACHHER anklicken und Text eintippen
+   - Reihenfolge anpassen: bei wenigen Positionen per Ziehen am „⠿"-Griff
+     oder den Pfeil-Buttons; bei größeren Sprüngen (z. B. bei 60 Bildern) im
+     kleinen Zahlenfeld einfach die Zielposition eintippen — das Bild springt
+     sofort dorthin
    - Unten auf „galerie.yaml erzeugen" und dann „galerie.yaml herunterladen"
      klicken
    - Heruntergeladene Datei über die bestehende `galerie.yaml` im
@@ -37,7 +42,9 @@
    ```
 
 Das Sortier-Tool lädt nichts hoch, alles läuft nur in deinem Browser lokal auf
-deinem Rechner.
+deinem Rechner. Da neue Fotos laufend dazukommen: einfach jedes Mal wieder
+`bilder/` + die aktuelle `galerie.yaml` auswählen — bereits einsortierte
+Bilder bleiben unangetastet, nur die wirklich neuen werden markiert.
 
 Ein Eintrag sieht so aus:
 
