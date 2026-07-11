@@ -1,18 +1,18 @@
 /*
- * Einfaches Passwort-Gate. Bewusst simpel: Es hält Zufallsbesucher und
+ * Einfaches PIN-Gate mit Numpad. Bewusst simpel: Es hält Zufallsbesucher und
  * Suchmaschinen fern, ist aber KEIN echter Schutz (die Bilder sind bei
  * Kenntnis der direkten URL abrufbar).
  *
- * Passwort ändern: neuen Hash erzeugen mit (Browser-Konsole):
- *   crypto.subtle.digest("SHA-256", new TextEncoder().encode("meinpasswort"))
- *     .then(h => console.log([...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("")))
- * und unten bei PASSWORT_HASH eintragen.
+ * PIN ändern: neuen Hash erzeugen im Terminal:
+ *   printf '1234' | shasum -a 256
+ * und unten bei PIN_HASH eintragen. PIN_LAENGE ggf. anpassen.
  */
 (function () {
   "use strict";
 
-  // Aktuelles Passwort: "sanierung" (Platzhalter – vor Veröffentlichung ändern!)
-  const PASSWORT_HASH = "3458825bab3ef239b9f37eefcc74ca0ac1aac6f53d3cb1cf9bce669452154970";
+  // Aktueller Code: 1969 (das Baujahr)
+  const PIN_HASH = "fd21cc3cb5062bc4ac714c489e1ca0e37a577c19ba23b0d00e9767f598d37636";
+  const PIN_LAENGE = 4;
   const MERKER = "haus-freigeschaltet";
 
   if (sessionStorage.getItem(MERKER) === "ja") return;
@@ -20,17 +20,37 @@
 
   const overlay = document.createElement("div");
   overlay.className = "gate-overlay";
+
+  let punkteHtml = "";
+  for (let i = 0; i < PIN_LAENGE; i++) punkteHtml += '<span class="gate-punkt"></span>';
+
+  const tasten = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
+  let numpadHtml = "";
+  tasten.forEach(function (t) {
+    if (t === "") {
+      numpadHtml += '<span class="gate-leer"></span>';
+    } else {
+      numpadHtml += '<button type="button" class="gate-taste" data-taste="' + t + '">' + t + "</button>";
+    }
+  });
+
   overlay.innerHTML =
-    '<form class="gate-box">' +
-    '<input type="password" autocomplete="off" autofocus aria-label="Passwort">' +
-    "<button type=\"submit\">Login</button>" +
-    '<div class="gate-fehler"></div>' +
-    "</form>";
+    '<div class="gate-box">' +
+    '<div class="gate-punkte">' + punkteHtml + "</div>" +
+    '<div class="gate-numpad">' + numpadHtml + "</div>" +
+    "</div>";
   document.body.appendChild(overlay);
 
-  const form = overlay.querySelector("form");
-  const input = overlay.querySelector("input");
-  const fehler = overlay.querySelector(".gate-fehler");
+  const punkte = overlay.querySelectorAll(".gate-punkt");
+  const punkteZeile = overlay.querySelector(".gate-punkte");
+  let eingabe = "";
+  let gesperrt = false; // während Prüfung/Shake keine weitere Eingabe
+
+  function anzeigen() {
+    punkte.forEach(function (p, i) {
+      p.classList.toggle("voll", i < eingabe.length);
+    });
+  }
 
   async function hash(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -39,16 +59,46 @@
     }).join("");
   }
 
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    const eingabe = input.value.trim().toLowerCase();
-    if ((await hash(eingabe)) === PASSWORT_HASH) {
+  async function pruefen() {
+    gesperrt = true;
+    if ((await hash(eingabe)) === PIN_HASH) {
       sessionStorage.setItem(MERKER, "ja");
       overlay.remove();
-    } else {
-      fehler.textContent = "Leider falsch – frag Yannik nach dem Passwort.";
-      input.value = "";
-      input.focus();
+      document.removeEventListener("keydown", tastatur);
+      return;
     }
+    punkteZeile.classList.add("falsch");
+    setTimeout(function () {
+      punkteZeile.classList.remove("falsch");
+      eingabe = "";
+      anzeigen();
+      gesperrt = false;
+    }, 450);
+  }
+
+  function ziffer(z) {
+    if (gesperrt || eingabe.length >= PIN_LAENGE) return;
+    eingabe += z;
+    anzeigen();
+    if (eingabe.length === PIN_LAENGE) pruefen();
+  }
+
+  function loeschen() {
+    if (gesperrt) return;
+    eingabe = eingabe.slice(0, -1);
+    anzeigen();
+  }
+
+  overlay.querySelectorAll(".gate-taste").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const t = btn.dataset.taste;
+      if (t === "⌫") loeschen(); else ziffer(t);
+    });
   });
+
+  function tastatur(e) {
+    if (/^[0-9]$/.test(e.key)) ziffer(e.key);
+    if (e.key === "Backspace") loeschen();
+  }
+  document.addEventListener("keydown", tastatur);
 })();

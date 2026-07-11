@@ -70,17 +70,20 @@ vorher selbst verkleinern, sonst wird die Seite langsam).
 Text und Überschrift stehen direkt in `index.html`. Das große Hausfoto ist
 `bilder/hero.jpg` — einfach durch dein Foto ersetzen (gleicher Dateiname).
 
-## Passwort ändern
+## PIN ändern
 
-In `assets/gate.js` steht ein SHA-256-Hash des Passworts. Neuen Hash erzeugen
-(Terminal, Passwort wird klein geschrieben verglichen):
+Die Seite ist mit einem Zahlencode geschützt (Numpad-Eingabe).
+Aktueller Code: **1969** (das Baujahr).
+
+In `assets/gate.js` steht nur ein SHA-256-Hash des Codes. Neuen Hash erzeugen
+(Terminal):
 
 ```
-printf 'meinneuespasswort' | shasum -a 256
+printf '1234' | shasum -a 256
 ```
 
-Den ausgegebenen Hash in `gate.js` bei `PASSWORT_HASH` eintragen.
-Aktuelles Platzhalter-Passwort: **sanierung**
+Den ausgegebenen Hash in `gate.js` bei `PIN_HASH` eintragen. Bei anderer
+Code-Länge als 4 Ziffern zusätzlich `PIN_LAENGE` anpassen.
 
 ## Lokal ansehen (vor dem Hochladen)
 
@@ -92,7 +95,7 @@ Dann im Browser: http://localhost:8734
 
 ## Wichtig zu wissen
 
-- Das Passwort-Gate hält Zufallsbesucher und Google fern, ist aber **kein
+- Das PIN-Gate hält Zufallsbesucher und Google fern, ist aber **kein
   echter Schutz** — wer eine direkte Bild-URL kennt, kann das Bild laden.
 - Suchmaschinen sind per `noindex` + `robots.txt` ausgesperrt.
 - Die Testbilder (einfarbige Flächen) in `bilder/` und die Beispieleinträge in

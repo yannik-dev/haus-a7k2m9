@@ -8,6 +8,7 @@
   const buehne = document.getElementById("buehne");
   const bildtext = document.getElementById("bildtext");
   const zaehler = document.getElementById("zaehler");
+  const fortschritt = document.getElementById("fortschritt-balken");
   const btnZurueck = document.getElementById("btn-zurueck");
   const btnWeiter = document.getElementById("btn-weiter");
 
@@ -39,19 +40,25 @@
     };
     buehne.appendChild(img);
 
-    const badge = document.createElement("span");
-    const typ = (eintrag.typ || "").toLowerCase() === "nachher" ? "nachher" : "vorher";
-    badge.className = "badge " + typ;
-    badge.textContent = typ.toUpperCase();
-    buehne.appendChild(badge);
+    // Spinner nur zeigen, wenn das Bild nach kurzem Moment noch nicht da ist
+    setTimeout(function () {
+      if (!img.complete && img.parentElement === buehne) {
+        const spinner = document.createElement("div");
+        spinner.className = "spinner";
+        buehne.appendChild(spinner);
+        img.addEventListener("load", function () { spinner.remove(); });
+        img.addEventListener("error", function () { spinner.remove(); });
+      }
+    }, 150);
 
     bildtext.textContent = eintrag.text || "";
     zaehler.textContent = (index + 1) + " / " + eintraege.length;
+    fortschritt.style.width = ((index + 1) / eintraege.length * 100) + "%";
     btnZurueck.disabled = index === 0;
     btnWeiter.disabled = index === eintraege.length - 1;
 
-    // Nachbarbilder vorladen, damit das Blättern flüssig ist
-    [index - 1, index + 1].forEach(function (n) {
+    // Nachbarbilder vorladen (vorwärts bevorzugt), damit das Blättern flüssig ist
+    [index + 1, index + 2, index - 1].forEach(function (n) {
       if (n >= 0 && n < eintraege.length) {
         new Image().src = bildPfad(eintraege[n].bild);
       }
