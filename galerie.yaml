@@ -32,6 +32,10 @@
   typ: vorher
   text: "alte Terrasse"
 
+- bild: IMG_2834.jpg
+  typ: nachher
+  text: "Terrasse / Anbau"
+
 - bild: IMG_1107.jpg
   typ: nachher
   text: "Anbau"
@@ -56,7 +60,7 @@
   typ: vorher
   text: ""
 
-- bild: IMG_1630.jpg
+- bild: IMG_2829.jpg
   typ: nachher
   text: ""
 
@@ -64,7 +68,7 @@
   typ: vorher
   text: ""
 
-- bild: 7052DC69-5EB7-48FF-9792-A315602EC870.jpg
+- bild: IMG_2828.jpg
   typ: nachher
   text: ""
 
@@ -208,9 +212,9 @@
   typ: vorher
   text: "Kellerraum 1"
 
-- bild: IMG_1387.jpg
-  typ: nachher
-  text: "Kellerraum 1"
+- bild: IMG_2831.jpg
+  typ: vorher
+  text: ""
 
 - bild: ce8c6f99-1b1d-4b9e-aa7a-5e2278f6dd4d-1671248783.jpg
   typ: vorher
@@ -219,6 +223,14 @@
 - bild: IMG_2804.jpg
   typ: nachher
   text: "Kellerraum 2"
+
+- bild: 6ec00994-284e-4617-9137-926a28119109-1671248791.jpg
+  typ: vorher
+  text: ""
+
+- bild: IMG_2716.jpg
+  typ: vorher
+  text: ""
 
 - bild: d0e4b3f3-4583-4282-a7eb-6de08b6eb932-1671248802.jpg
   typ: vorher
